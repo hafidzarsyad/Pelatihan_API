@@ -1,0 +1,217 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Manajemen Buku",
+    "description": "Contoh RESTful API sederhana untuk training",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/training_api/topic_4/index.php",
+      "description": "Local Topic 4"
+    },
+    {
+      "url": "http://localhost/training_api/topic_2/index.php",
+      "description": "Local Topic 2"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Ambil semua buku atau detail buku",
+        "parameters": [
+          {
+            "name": "request",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "books",
+              "enum": ["books"]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Isi jika ingin ambil detail 1 buku"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data buku berhasil diambil"
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah buku baru",
+        "parameters": [
+          {
+            "name": "request",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "books",
+              "enum": ["books"]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "author"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Harry Potter"
+                  },
+                  "author": {
+                    "type": "string",
+                    "example": "JK Rowling"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Buku berhasil ditambahkan"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update semua data buku",
+        "parameters": [
+          {
+            "name": "request",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "books",
+              "enum": ["books"]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "author"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Harry Potter Revisi"
+                  },
+                  "author": {
+                    "type": "string",
+                    "example": "JK Rowling"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Buku berhasil diperbarui"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update sebagian data buku",
+        "parameters": [
+          {
+            "name": "request",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "books",
+              "enum": ["books"]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Judul Baru"
+                  },
+                  "author": {
+                    "type": "string",
+                    "example": "Penulis Baru"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Buku berhasil diperbarui sebagian"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus buku",
+        "parameters": [
+          {
+            "name": "request",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "books",
+              "enum": ["books"]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buku berhasil dihapus"
+          }
+        }
+      }
+    }
+  }
+}
